@@ -1,42 +1,331 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My Foundation Budget</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b2d2e">
-<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fondasyon">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1b19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>My Foundation Budget</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Foundation">
 <style>
-:root{--bg:#dddcd7;--card:#f4f3ef;--ink:#222425;--mute:#5c605f;--line:#c3c2bc;--or:#ff5f00;--bad:#b3261e;--ok:#23743a}
-[data-theme=dark]{--bg:#1b1d1e;--card:#282b2c;--ink:#eeede8;--mute:#a7aba9;--line:#414546;--bad:#ff8a80;--ok:#6fd28a}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:auto;padding:12px}
-h1,.big,h2{font-family:"Avenir Next Condensed","Roboto Condensed",sans-serif-condensed,sans-serif}
-h1{font-size:22px;margin:4px 0 12px}h2{font-size:19px;margin:22px 0 8px}
-button,input,select,.btn{font:inherit;color:inherit;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px}
-input,select{width:100%}button,.btn{font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.pri{background:var(--or);border-color:var(--or);color:#1b0c00}.red{color:var(--bad)}
-:focus-visible{outline:3px solid var(--or)}
-.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
-.hero{background:#2b2d2e;color:#f2f1ec;border-bottom:8px solid var(--or)}.big{font-size:46px;font-weight:800;line-height:1.05}
-.wall{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:14px 0 8px}
-.wall i{grid-column:span 4;height:18px;border-radius:2px;background:#4b4e50}
-.wall i:nth-child(9n+5){grid-column:3/span 4}.wall i.on{background:var(--or)}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>.grow{flex:1;min-width:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin:0}
-small{color:var(--mute);display:block}.hero small{color:#c6c8c6}
-.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--or)}
-.alert{border-left:6px solid var(--bad)}
-.chk{width:48px;padding:0;border-radius:50%;flex:none;font-size:22px}.done .chk{background:var(--ok);color:#fff}.done b.n{text-decoration:line-through}
-.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.chips button{white-space:nowrap}.on.chip{background:var(--ink);color:var(--bg)}
-.ph{border-left:5px solid var(--line)}.ph.s1{border-color:var(--or)}.ph.s2{border-color:var(--ok)}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{border:0;background:none;flex-direction:column;gap:0;font-size:12px;padding:4px 0;min-height:56px}nav span{font-size:20px}nav .on{color:var(--or)}
-nav .pri{background:var(--or);font-size:30px;width:60px;justify-self:center;border-radius:30px}
-dialog{margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);padding:14px 14px 0}
-dialog::backdrop{background:#000a}dialog label{display:block;margin-bottom:10px;color:var(--mute);font-size:14px}dialog label input,dialog label select{color:var(--ink);font-size:16px}
-.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.bar button{flex:1}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px}
-#toast button{color:var(--ink)}
-</style></head><body>
-<main id="app"></main><div id="toast" class="row" hidden></div><nav id="nav"></nav><dialog id="dlg"></dialog>
-<input type="file" id="pic" accept="image/*" hidden><input type="file" id="imp" accept=".json,application/json" hidden>
-<script src="app.js"></script></body></html>
+:root{
+  --bg:#f4f1ec; --card:#ffffff; --ink:#1d1b19; --muted:#6f6a63; --line:#e6e1d9;
+  --accent:#e8590c; --accent-ink:#ffffff; --accent-soft:#fdebdd;
+  --ok:#2f9e44; --ok-soft:#e3f4e7; --warn:#c2410c; --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(40,30,20,.07);
+  --c1:#e8590c; --c2:#3b6ea5; --c3:#7a8b3c; --c4:#8a5a9e;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141311; --card:#1f1d1a; --ink:#f3efe9; --muted:#a39d94; --line:#33302b;
+    --accent:#ff7a2e; --accent-ink:#1a0e05; --accent-soft:#3a2314; --ok:#51cf66; --ok-soft:#1c3324; --warn:#ff9a63;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+    --c1:#ff7a2e; --c2:#6aa3dc; --c3:#a5b85a; --c4:#c08ad6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141311; --card:#1f1d1a; --ink:#f3efe9; --muted:#a39d94; --line:#33302b;
+  --accent:#ff7a2e; --accent-ink:#1a0e05; --accent-soft:#3a2314; --ok:#51cf66; --ok-soft:#1c3324; --warn:#ff9a63;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --c1:#ff7a2e; --c2:#6aa3dc; --c3:#a5b85a; --c4:#c08ad6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));line-height:1.4}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{padding:calc(18px + env(safe-area-inset-top)) 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+h1{font-size:19px;margin:0;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+.icon-btn{border:1px solid var(--line);background:var(--card);width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.hero{background:linear-gradient(145deg,#2a2622,#1d1b19);color:#f6f1ea;border:none;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.45),transparent 65%)}
+.hero .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.09em;opacity:.7}
+.hero .big{font-size:38px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.hero .ht{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s}
+.hero .row{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;opacity:.85}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:21px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+h2{font-size:15px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.cat-row{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px}
+.cat-row .track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.cat-row .track i{display:block;height:100%;border-radius:99px}
+.cat-row b{font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;width:100%}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;color:transparent}
+.item.done .check{background:var(--ok);border-color:var(--ok);color:#fff}
+.item.done .nm{text-decoration:line-through;opacity:.6}
+.nm{font-weight:650;font-size:15px}
+.meta{font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px;font-weight:600}
+.amt{text-align:right;font-variant-numeric:tabular-nums}
+.amt b{display:block;font-size:15px}
+.amt span{font-size:12px;color:var(--muted)}
+.item .body{min-width:0;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 64px 1fr;gap:4px;align-items:center}
+.tab{border:none;background:none;padding:6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
+.tab.on{color:var(--accent)}
+.fab{width:56px;height:56px;border-radius:50%;border:none;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin:-26px auto 0;box-shadow:0 8px 20px rgba(232,89,12,.45)}
+.fab:active{transform:scale(.94)}
+.view{display:none}.view.on{display:block;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+dialog{border:none;border-radius:24px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,8,6,.55)}
+.dlg{padding:20px}
+.dlg h3{margin:0 0 14px;font-size:18px}
+.f{margin-bottom:12px}.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.live{background:var(--accent-soft);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.live b{color:var(--accent)}
+.actions{display:flex;gap:8px}
+.btn{flex:1;border:1px solid var(--line);background:var(--card);padding:13px;border-radius:14px;font-weight:650}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--warn);flex:0 0 auto;padding:13px 16px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border:none}
+.set-row small{display:block;color:var(--muted);font-size:12px}
+.set-row input{width:110px;text-align:right}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:14px;z-index:50;display:none;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.toast button{background:none;border:none;color:var(--accent);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+@media print{nav.tabs,.fab,.tools,.icon-btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
+      <div><h1 id="projName">My Foundation Budget</h1><div class="sub" id="rateSub"></div></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view on" id="v-dash">
+    <div class="card hero">
+      <div class="lbl">Grand total</div>
+      <div class="big" id="gUsd">US$0</div>
+      <div class="ht" id="gHt">HT$ 0</div>
+      <div class="bar"><i id="gBar" style="width:0"></i></div>
+      <div class="row"><span id="gBought">Bought: US$0</span><span id="gPct">0%</span></div>
+    </div>
+    <div class="grid">
+      <div class="card stat"><div class="k">Already bought</div><div class="v" id="sBoughtUsd">US$0</div><div class="s" id="sBoughtHt"></div></div>
+      <div class="card stat"><div class="k">Still to buy</div><div class="v" id="sLeftUsd">US$0</div><div class="s" id="sLeftHt"></div></div>
+      <div class="card stat"><div class="k">Items</div><div class="v" id="sCount">0</div><div class="s" id="sCountSub"></div></div>
+      <div class="card stat"><div class="k">In Gourdes</div><div class="v" id="sGdes">0</div><div class="s">HT$ × 5</div></div>
+    </div>
+    <h2>By category</h2>
+    <div class="card" id="cats"></div>
+    <h2>Biggest costs</h2>
+    <div class="card" id="top"></div>
+    <p class="note">Conversion: 1 USD = <span class="rv"></span> HT$. Gourdes ÷ 5 = HT$, then HT$ ÷ rate = USD.</p>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="view" id="v-items">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search products…">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-set">
+    <h2>Project</h2>
+    <div class="card">
+      <div class="set-row"><div>Project name</div><input id="setName" style="width:190px;text-align:left"></div>
+      <div class="set-row"><div>Exchange rate<small>HT$ per 1 US$</small></div><input id="setRate" type="number" step="0.01" inputmode="decimal"></div>
+      <div class="set-row"><div>Categories<small>comma separated</small></div><input id="setCats" style="width:190px;text-align:left"></div>
+    </div>
+    <h2>Data</h2>
+    <div class="card">
+      <div class="set-row"><div>Backup<small>Save a copy to your phone</small></div><button class="btn" style="flex:0 0 auto" id="exp">Export</button></div>
+      <div class="set-row"><div>Restore<small>Load a backup file</small></div><button class="btn" style="flex:0 0 auto" id="imp">Import</button></div>
+      <div class="set-row"><div>Start over<small>Restore the original list</small></div><button class="btn danger" id="reset">Reset</button></div>
+    </div>
+    <input type="file" id="file" accept="application/json" hidden>
+    <p class="note">Everything is saved on this device in your browser. Use Export to keep a backup.</p>
+  </section>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button class="tab on" data-v="dash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</button>
+  <button class="tab" data-v="items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Materials</button>
+  <button class="fab" id="add" aria-label="Add item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="tab" data-v="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 21h4l.6-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Settings</button>
+</div></nav>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="form">
+  <h3 id="dTitle">Add item</h3>
+  <div class="f"><label>Product / task</label><input id="fName" required placeholder="e.g. Sak Siman"></div>
+  <div class="two">
+    <div class="f"><label>Category</label><select id="fCat"></select></div>
+    <div class="f"><label>Unit (optional)</label><input id="fUnit" placeholder="sak, tôn, jou…"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label>Quantity needed</label><input id="fQty" type="number" step="any" min="0" inputmode="decimal" value="1" required></div>
+    <div class="f"><label>Unit price (HT$)</label><input id="fPrice" type="number" step="any" min="0" inputmode="decimal" required></div>
+  </div>
+  <div class="f"><label>Notes</label><input id="fNote" placeholder="Supplier, size, reminder…"></div>
+  <div class="live"><span>Total <b id="lHt">HT$ 0</b></span><span>≈ <b id="lUsd">US$0</b></span></div>
+  <div class="actions">
+    <button type="button" class="btn danger" id="del" hidden>Delete</button>
+    <button type="button" class="btn" id="cancel">Cancel</button>
+    <button type="submit" class="btn primary">Save</button>
+  </div>
+</form></dialog>
+<div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script>
+const KEY="myfoundationbudget.v1";
+const DEFAULT={name:"My Foundation Budget",rate:26,cats:["Materials","Iron","Trucks","Labor"],items:[
+ {n:"Sak Siman",c:"Materials",q:138,u:"sak",p:280},
+ {n:"Blòk 20 Vibre",c:"Materials",q:1535,u:"blòk",p:34},
+ {n:"Fè ½",c:"Iron",q:1.5,u:"tôn",p:13000},
+ {n:"Fè 3/8",c:"Iron",q:1,u:"tôn",p:13000},
+ {n:"Gwo Kamyon Sab (12 met kib)",c:"Trucks",q:1,u:"kamyon",p:11000},
+ {n:"Gwo Kamyon Gravye (12 met kib)",c:"Trucks",q:1,u:"kamyon",p:13000},
+ {n:"Boss pou 10 Jou",c:"Labor",q:3,u:"boss",p:8000},
+ {n:"Mèt Pèl + do boule pou 10 Jou",c:"Labor",q:3,u:"mèt",p:5000},
+ {n:"Fouye Fondasyon",c:"Labor",q:1,u:"jou",p:9000}
+].map((x,i)=>({id:"d"+i,done:false,note:"",...x}))};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.items)S=structuredClone(DEFAULT);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const ht=n=>"HT$ "+fmt(n);
+const usd=n=>"US$"+fmt(Math.round(n/S.rate));
+const tot=i=>i.q*i.p;
+const catColor=c=>"var(--c"+((S.cats.indexOf(c)%4)+1)+")";
+let filter="All",view="dash",editing=null,lastDeleted=null,tt;
+
+function render(){
+  $("projName").textContent=S.name;
+  $("rateSub").textContent="1 US$ = "+fmt(S.rate,2)+" HT$";
+  document.querySelectorAll(".rv").forEach(e=>e.textContent=fmt(S.rate,2));
+  const all=S.items.reduce((a,i)=>a+tot(i),0);
+  const bought=S.items.filter(i=>i.done).reduce((a,i)=>a+tot(i),0);
+  const left=all-bought, pct=all?Math.round(bought/all*100):0;
+  $("gUsd").textContent=usd(all); $("gHt").textContent=ht(all);
+  $("gBar").style.width=pct+"%"; $("gBought").textContent="Bought: "+usd(bought); $("gPct").textContent=pct+"% done";
+  $("sBoughtUsd").textContent=usd(bought); $("sBoughtHt").textContent=ht(bought);
+  $("sLeftUsd").textContent=usd(left); $("sLeftHt").textContent=ht(left);
+  const dn=S.items.filter(i=>i.done).length;
+  $("sCount").textContent=S.items.length; $("sCountSub").textContent=dn+" bought";
+  $("sGdes").textContent=fmt(all*5);
+
+  // categories
+  const by={}; S.items.forEach(i=>by[i.c]=(by[i.c]||0)+tot(i));
+  const max=Math.max(1,...Object.values(by));
+  $("cats").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+   `<div class="cat-row"><span>${esc(c)}</span><div class="track"><i style="width:${v/max*100}%;background:${catColor(c)}"></i></div><b>${usd(v)}</b></div>`).join("")||'<div class="empty">No items yet</div>';
+  $("top").innerHTML=[...S.items].sort((a,b)=>tot(b)-tot(a)).slice(0,4).map(i=>
+   `<div class="cat-row" style="grid-template-columns:1fr auto"><span>${esc(i.n)}</span><b>${usd(tot(i))}</b></div>`).join("")||'<div class="empty">No items yet</div>';
+
+  // chips
+  $("chips").innerHTML=["All",...S.cats].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  // list
+  const q=$("q").value.trim().toLowerCase();
+  const rows=S.items.filter(i=>(filter==="All"||i.c===filter)&&(!q||i.n.toLowerCase().includes(q)));
+  $("list").innerHTML=rows.map(i=>`
+   <div class="item ${i.done?"done":""}" data-id="${i.id}">
+    <button class="check" data-chk="${i.id}" aria-label="Mark bought"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button>
+    <div class="body" data-edit="${i.id}"><div class="nm">${esc(i.n)}</div>
+      <div class="meta"><span class="tag">${esc(i.c)}</span>${fmt(i.q,i.q%1?1:0)} ${esc(i.u||"")} × ${ht(i.p).replace("HT$ ","HT$")}</div></div>
+    <div class="amt" data-edit="${i.id}"><b>${usd(tot(i))}</b><span>${ht(tot(i))}</span></div>
+   </div>`).join("")||'<div class="empty">Nothing here yet.<br>Tap + to add your first item.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+
+// nav
+function go(v){view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  if(v==="set"){$("setName").value=S.name;$("setRate").value=S.rate;$("setCats").value=S.cats.join(", ")}
+  scrollTo({top:0})}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+$("q").oninput=render;
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(b){filter=b.dataset.c;render()}};
+$("list").onclick=e=>{
+  const c=e.target.closest("[data-chk]");
+  if(c){const it=S.items.find(i=>i.id===c.dataset.chk);it.done=!it.done;save();render();return}
+  const ed=e.target.closest("[data-edit]");if(ed)openDlg(ed.dataset.edit);
+};
+
+// dialog
+function live(){const t=(+$("fQty").value||0)*(+$("fPrice").value||0);$("lHt").textContent=ht(t);$("lUsd").textContent=usd(t)}
+["fQty","fPrice"].forEach(id=>$(id).oninput=live);
+function openDlg(id){
+  editing=id||null;
+  $("fCat").innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  const it=id?S.items.find(i=>i.id===id):null;
+  $("dTitle").textContent=it?"Edit item":"Add item";
+  $("fName").value=it?it.n:"";$("fCat").value=it?it.c:(filter!=="All"?filter:S.cats[0]);
+  $("fUnit").value=it?it.u||"":"";$("fQty").value=it?it.q:1;$("fPrice").value=it?it.p:"";$("fNote").value=it?it.note||"":"";
+  $("del").hidden=!it;live();$("dlg").showModal();
+}
+$("add").onclick=()=>openDlg();
+$("cancel").onclick=()=>$("dlg").close();
+$("form").onsubmit=e=>{
+  const d={n:$("fName").value.trim(),c:$("fCat").value,u:$("fUnit").value.trim(),q:+$("fQty").value||0,p:+$("fPrice").value||0,note:$("fNote").value.trim()};
+  if(!d.n)return;
+  if(editing)Object.assign(S.items.find(i=>i.id===editing),d);
+  else S.items.push({id:"i"+Date.now(),done:false,...d});
+  save();render();
+};
+$("del").onclick=()=>{
+  const idx=S.items.findIndex(i=>i.id===editing);lastDeleted={it:S.items[idx],idx};
+  S.items.splice(idx,1);save();render();$("dlg").close();toast("Item deleted");
+};
+function toast(m){$("tMsg").textContent=m;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",5000)}
+$("tUndo").onclick=()=>{if(lastDeleted){S.items.splice(lastDeleted.idx,0,lastDeleted.it);lastDeleted=null;save();render()}$("toast").style.display="none"};
+
+// settings
+$("setName").onchange=e=>{S.name=e.target.value.trim()||"My Foundation Budget";save();render()};
+$("setRate").onchange=e=>{const r=+e.target.value;if(r>0){S.rate=r;save();render()}else e.target.value=S.rate};
+$("setCats").onchange=e=>{
+  const c=[...new Set(e.target.value.split(",").map(s=>s.trim()).filter(Boolean))];
+  if(c.length){S.cats=c;S.items.forEach(i=>{if(!c.includes(i.c))i.c=c[0]});filter="All";save();render()}
+};
+$("exp").onclick=()=>{const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+  a.download="myfoundationbudget-backup.json";a.click()};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.items||!d.cats)throw 0;S=d;save();render();go("dash");toast("Backup restored")}catch(x){alert("That file is not a valid backup.")}};
+  r.readAsText(f);e.target.value=""};
+$("reset").onclick=()=>{if(confirm("Restore the original list? Your changes will be lost.")){S=structuredClone(DEFAULT);save();render();go("dash")}};
+
+// theme
+$("themeBtn").onclick=()=>{
+  const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem(KEY+".theme",r.dataset.theme)}catch(e){}
+};
+try{const t=localStorage.getItem(KEY+".theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+render();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
