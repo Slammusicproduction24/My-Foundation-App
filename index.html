@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Foundation Budget</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b2d2e">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fondasyon">
+<style>
+:root{--bg:#dddcd7;--card:#f4f3ef;--ink:#222425;--mute:#5c605f;--line:#c3c2bc;--or:#ff5f00;--bad:#b3261e;--ok:#23743a}
+[data-theme=dark]{--bg:#1b1d1e;--card:#282b2c;--ink:#eeede8;--mute:#a7aba9;--line:#414546;--bad:#ff8a80;--ok:#6fd28a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:auto;padding:12px}
+h1,.big,h2{font-family:"Avenir Next Condensed","Roboto Condensed",sans-serif-condensed,sans-serif}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:19px;margin:22px 0 8px}
+button,input,select,.btn{font:inherit;color:inherit;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px}
+input,select{width:100%}button,.btn{font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pri{background:var(--or);border-color:var(--or);color:#1b0c00}.red{color:var(--bad)}
+:focus-visible{outline:3px solid var(--or)}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.hero{background:#2b2d2e;color:#f2f1ec;border-bottom:8px solid var(--or)}.big{font-size:46px;font-weight:800;line-height:1.05}
+.wall{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:14px 0 8px}
+.wall i{grid-column:span 4;height:18px;border-radius:2px;background:#4b4e50}
+.wall i:nth-child(9n+5){grid-column:3/span 4}.wall i.on{background:var(--or)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>.grow{flex:1;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin:0}
+small{color:var(--mute);display:block}.hero small{color:#c6c8c6}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--or)}
+.alert{border-left:6px solid var(--bad)}
+.chk{width:48px;padding:0;border-radius:50%;flex:none;font-size:22px}.done .chk{background:var(--ok);color:#fff}.done b.n{text-decoration:line-through}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.chips button{white-space:nowrap}.on.chip{background:var(--ink);color:var(--bg)}
+.ph{border-left:5px solid var(--line)}.ph.s1{border-color:var(--or)}.ph.s2{border-color:var(--ok)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;flex-direction:column;gap:0;font-size:12px;padding:4px 0;min-height:56px}nav span{font-size:20px}nav .on{color:var(--or)}
+nav .pri{background:var(--or);font-size:30px;width:60px;justify-self:center;border-radius:30px}
+dialog{margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);padding:14px 14px 0}
+dialog::backdrop{background:#000a}dialog label{display:block;margin-bottom:10px;color:var(--mute);font-size:14px}dialog label input,dialog label select{color:var(--ink);font-size:16px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.bar button{flex:1}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px}
+#toast button{color:var(--ink)}
+</style></head><body>
+<main id="app"></main><div id="toast" class="row" hidden></div><nav id="nav"></nav><dialog id="dlg"></dialog>
+<input type="file" id="pic" accept="image/*" hidden><input type="file" id="imp" accept=".json,application/json" hidden>
+<script src="app.js"></script></body></html>
